@@ -35,6 +35,14 @@ function clearFilters() {
   state.filters = { search:'', type:'', category:'', order:'newest' };
   state.pageNumber = 1;
 }
+function themePicker() {
+  const current = document.documentElement.dataset.theme;
+  const choice = (value, label, symbol) => `<button type="button" data-set-theme="${value}"
+    aria-pressed="${current === value}" aria-label="${label} theme" title="${label} theme">
+    ${icon(symbol, 16)}<span>${label}</span></button>`;
+  return `<div class="theme-picker" role="group" aria-label="Color theme">
+    ${choice('light','Light','sun')}${choice('dark','Dark','moon')}</div>`;
+}
 function authPage(register = false) {
   removeCharts();
   document.title = 'SpendSense · ' + (register ? 'Create account' : 'Sign in');
@@ -51,7 +59,7 @@ function authPage(register = false) {
       </div>
     </section>
     <section class="auth-main"><form id="auth-form">
-      <div class="mobile-brand">${brand}</div>
+      <div class="auth-options"><div class="mobile-brand">${brand}</div>${themePicker()}</div>
       <h1>${register ? 'Create your account' : 'Welcome back'}</h1>
       <p class="muted">${register ? 'Start tracking your spending in Pakistani rupees.' : 'Sign in to your SpendSense account.'}</p>
       ${state.demo ? '<div class="notice">Temporary demo. Data resets when you stop the server.</div>' : ''}
@@ -85,6 +93,7 @@ function sidebar() {
       `${i===0 ? '<p>Workspace</p>' : i===3 ? '<p>Planning</p>' : ''}
       <a href="#${key}" ${state.page===key ? 'aria-current="page"' : ''}>${icon(symbol,19)}${name}</a>`).join('')}</nav>
     <div class="side-bottom">
+      ${themePicker()}
       ${state.demo ? `<div class="demo-note"><div class="row">${icon('database',15)}<b>Demo mode</b></div>
         <p>Data resets when the server stops.</p></div>` : ''}
       <div class="profile"><span class="avatar">${esc(initials)}</span>
@@ -112,7 +121,7 @@ function render() {
   removeCharts();
   document.title = pages[state.page][0] + ' · SpendSense';
   $('#app').innerHTML = `<div class="layout">${sidebar()}<button class="overlay" data-action="menu" aria-label="Close navigation"></button>
-    <main><div class="mobile-top">${iconButton('menu','Open menu','menu')}${brand}<div></div></div>
+    <main><div class="mobile-top">${iconButton('menu','Open menu','menu')}${brand}${themePicker()}</div>
     ${header()}<div class="content">${pages[state.page][2]()}</div></main></div>`;
   if (state.page === 'transactions') updateResults();
   if (state.page === 'insights' && state.habits) explainChange();

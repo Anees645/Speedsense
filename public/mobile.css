@@ -17,8 +17,9 @@
   main{margin:0;padding:0 24px 40px}
   .mobile-top{margin:0 -24px 24px;background:white;border-bottom:1px solid var(--line);padding:12px 20px}
   .mobile-top .brand{font-size:19px}
-  .mobile-top img{width:30px;height:30px}
-  .mobile-top>div:last-child{width:32px}
+  #sidebar>.spread{padding-right:0}
+  #sidebar .brand{font-size:18px;gap:7px}
+  .mobile-top img,#sidebar .brand img{width:30px;height:30px}
   header h1{font-size:26px}
   .auth-main{padding:30px}
 }

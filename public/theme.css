@@ -1,0 +1,155 @@
+/* These chart colors also drive the legend and Chart.js canvases. */
+:root {
+  color-scheme: light;
+  --surface: #fff;
+  --chart-grid: #edeef5;
+  --chart-label: #777b90;
+  --chart-current: #704bea;
+  --chart-previous: #b7bfd1;
+  --picker-bg: #f1f2f7;
+  --picker-text: #606479;
+}
+.chart-legend i {border-color: var(--chart-current)}
+.chart-legend .dashed {border-color: var(--chart-previous)}
+
+.theme-picker {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  padding: 4px;
+  gap: 3px;
+  border-radius: 12px;
+  background: var(--picker-bg);
+}
+.theme-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--picker-text);
+}
+.theme-picker button:hover {color: var(--ink)}
+.theme-picker [aria-pressed=true] {
+  color: var(--purple);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #1612301c;
+}
+.theme-picker button:focus-visible {outline-offset: 1px}
+.side-bottom .theme-picker {margin: 0 2px 18px}
+.auth-options {display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 28px}
+.auth-options .mobile-brand {margin: 0 auto 0 0}
+
+@media (max-width: 1050px) {
+  .side-bottom .theme-picker {display: none}
+  .mobile-top .theme-picker button {min-width: 38px; min-height: 36px; padding: 0}
+  .mobile-top .theme-picker span {display: none}
+  .mobile-top {display: grid; grid-template-columns: 1fr auto 1fr}
+  .mobile-top .theme-picker {justify-self: end}
+}
+@media (max-width: 440px) {
+  .mobile-top {display: flex}
+  .auth-options .theme-picker button {min-width: 38px; min-height: 36px; padding: 0}
+  .auth-options .theme-picker span {display: none}
+  .auth-options .brand {font-size: 19px; gap: 7px}
+}
+
+/* Dark surfaces and foregrounds retain the app's purple and category colors. */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --canvas: #10121c;
+  --surface: #1a1e2e;
+  --raised: #272c40;
+  --line: #30364a;
+  --ink: #f1f2fa;
+  --body: #d1d5e8;
+  --muted: #a4adc6;
+  --purple: #b6a4ff;
+  --purple-dark: #d6cbff;
+  --tint: #302b50;
+  --tint-line: #464065;
+  --mint: #63dec1;
+  --red: #ff928a;
+  --gold: #ffcc79;
+  --chart-grid: #33394f;
+  --chart-label: #adb6ce;
+  --chart-current: #a38bff;
+  --chart-previous: #828fae;
+  --picker-bg: #101421;
+  --picker-text: #b2bad2;
+}
+
+/* Navigation, dashboard and shared controls */
+[data-theme=dark] :is(#sidebar, .mobile-top, .card, .auth, dialog) {background-color: var(--surface)}
+[data-theme=dark] :is(.icon-btn, .hint-link, .tx-row>svg, .empty>svg, nav p, .chart-legend) {color: var(--muted)}
+[data-theme=dark] :is(nav a, .legend button, .metric-name, .field, details p, select.compact) {color: var(--body)}
+[data-theme=dark] nav a:hover {background: var(--raised)}
+[data-theme=dark] :is(nav a[aria-current], .icon-btn:not(:disabled):hover, .secondary:not(:disabled):hover) {
+  color: var(--purple);
+  background: var(--tint);
+}
+[data-theme=dark] :is(.legend button:hover, .hint-link:hover) {color: var(--purple)}
+[data-theme=dark] .theme-picker [aria-pressed=true] {background: var(--raised); color: var(--purple-dark)}
+[data-theme=dark] .avatar, [data-theme=dark] .pill {background: var(--tint); color: var(--purple-dark)}
+[data-theme=dark] .overlay {background: #040615ad}
+[data-theme=dark] :is(.hero, .scenario) {
+  background: linear-gradient(115deg, #5336bb, #6948da 70%, #7859e3);
+}
+[data-theme=dark] :is(.hero, .scenario) .metric-name {color: white}
+[data-theme=dark] .track {background: #353b51}
+[data-theme=dark] .hero .track {background: #ffffff42}
+[data-theme=dark] .badge-icon {
+  color: color-mix(in srgb, var(--tone) 65%, white);
+  background: color-mix(in srgb, var(--tone) 17%, var(--surface));
+}
+[data-theme=dark] .tx-row {border-color: var(--line)}
+[data-theme=dark] :is(.mint, .change.green, .pill.ok) {background: #153c38; color: var(--mint)}
+[data-theme=dark] :is(.coral, .change.red, .pill.risk) {background: #462932; color: var(--red)}
+[data-theme=dark] .gold {color: var(--gold)}
+[data-theme=dark] .pill.wait {background: #433524; color: var(--gold)}
+[data-theme=dark] :is(.notice, .welcome-box, .demo-note) {
+  background: #282641;
+  border-color: var(--tint-line);
+  color: #d7ceff;
+}
+[data-theme=dark] :is(.spotlight, .advisor-result, .award.won) {
+  background: linear-gradient(120deg, #302952, #22243b);
+  border-color: var(--tint-line);
+}
+[data-theme=dark] :is(.demo-note p, .spotlight p, .advisor-result .sub) {color: var(--body)}
+[data-theme=dark] .title-icon h2 {color: var(--ink)}
+[data-theme=dark] :is(.advisor-result .number, .award.won) {color: var(--purple-dark)}
+[data-theme=dark] .math-row.total {border-color: var(--tint-line)}
+
+/* Forms, dialogs, reports and badges */
+[data-theme=dark] .btn:not(.secondary, .danger) {background: #6946dc}
+[data-theme=dark] .btn:not(.secondary, .danger, :disabled):hover {background: #7755e5}
+[data-theme=dark] .btn.danger {background: #b33e38}
+[data-theme=dark] .btn.danger:not(:disabled):hover {background: #9c332e}
+[data-theme=dark] :is(.secondary, .month-picker) {background: var(--raised); border-color: #414962; color: var(--ink)}
+[data-theme=dark] :is(input:not([type=radio],[type=range]), select) {
+  background-color: #121624;
+  border-color: #434962;
+}
+[data-theme=dark] input::placeholder {color: #939db8}
+[data-theme=dark] :is(input, select):focus {border-color: var(--purple); box-shadow: 0 0 0 3px #a085ff26}
+[data-theme=dark] :is(.segmented, .tab-row, .award) {background: var(--picker-bg)}
+[data-theme=dark] :is(.tab, .budget-item .check-line, .plan-grid th:first-child, .award:not(.won)) {color: var(--body)}
+[data-theme=dark] :is(.tab[aria-pressed=true], .segmented input:checked+span) {
+  color: var(--purple-dark);
+  background: var(--raised);
+}
+[data-theme=dark] .tab:hover {color: var(--purple)}
+[data-theme=dark] :is(.plan-grid thead, .award:not(.won) span) {background: var(--raised)}
+[data-theme=dark] dialog::backdrop {background: #030513a8}
+[data-theme=dark] #toast {background: #e8e6fa; color: #211c39}
+[data-theme=dark] .auth-aside {
+  background: radial-gradient(circle at top right, #9371ff54, transparent 52%),
+              linear-gradient(140deg, #231b53, #423389 74%, #5140a8);
+}

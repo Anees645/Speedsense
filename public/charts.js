@@ -3,7 +3,10 @@ const instances = [];
 export function removeCharts() {
   while (instances.length) instances.pop().destroy();
 }
-const grid = '#edeef5', ink = '#777b90', violet = '#704bea';
+// Canvas colors are fixed when drawn. Repaint only the charts, leaving page inputs intact.
+window.addEventListener('themechange', () => {
+  if (instances.length) drawCharts();
+});
 const font = { family: 'DM Sans', size: 11, weight: 500 };
 const tooltip = {
   padding: 12, cornerRadius: 9, backgroundColor: '#24243a', usePointStyle: true, boxPadding: 4,
@@ -15,11 +18,16 @@ function make(id, config) {
 }
 export function drawCharts() {
   removeCharts();
+  const css = getComputedStyle(document.documentElement);
+  const color = name => css.getPropertyValue(name).trim();
+  const grid = color('--chart-grid'), ink = color('--chart-label');
+  const violet = color('--chart-current'), previous = color('--chart-previous');
+  const surface = color('--surface');
   const { stats, days } = state.data;
   const running = state.chart === 'cumulative';
   const n = Math.max(days, stats.lastDaily.length);
   const shared = { pointRadius: 0, pointHitRadius: 15, pointHoverRadius: 4,
-    pointHoverBorderWidth: 2, pointHoverBorderColor: '#fff', tension: 0.32, cubicInterpolationMode: 'monotone' };
+    pointHoverBorderWidth: 2, pointHoverBorderColor: surface, tension: 0.32, cubicInterpolationMode: 'monotone' };
   make('trend', {
     type: 'line',
     data: {
@@ -31,11 +39,11 @@ export function drawCharts() {
             const { ctx, chartArea } = context.chart;
             if (!chartArea) return 'transparent';
             const g = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-            g.addColorStop(0, 'rgba(111,77,230,0.24)'); g.addColorStop(1, 'rgba(111,77,230,0.01)');
+            g.addColorStop(0, violet + '3d'); g.addColorStop(1, violet + '03');
             return g;
           } },
         { ...shared, label: monthText(shiftMonth(-1), true), data: running ? stats.lastRunning : stats.lastDaily,
-          borderColor: '#b7bfd1', backgroundColor: '#b7bfd1', borderWidth: 2, borderDash: [5, 5] }
+          borderColor: previous, backgroundColor: previous, borderWidth: 2, borderDash: [5, 5] }
       ]
     },
     options: {
@@ -58,7 +66,7 @@ export function drawCharts() {
     type: 'doughnut',
     data: { labels: stats.breakdown.map(c => c.name),
       datasets: [{ data: stats.breakdown.map(c => c.total),
-        backgroundColor: stats.breakdown.map(c => byId(c._id).color), borderColor: '#fff',
+        backgroundColor: stats.breakdown.map(c => byId(c._id).color), borderColor: surface,
         borderWidth: 2.5, borderRadius: 3, hoverOffset: 3 }] },
     options: { cutout: '74%', maintainAspectRatio: false, responsive: true, animation: false,
       plugins: { legend: { display: false }, tooltip: { ...tooltip,
