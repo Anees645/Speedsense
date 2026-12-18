@@ -1,0 +1,34 @@
+{
+  "name": "spendsense-adbms",
+  "version": "2.0.0",
+  "description": "SpendSense — Intelligent Personal Finance Analytics and Decision Support System",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "demo": "node server.js --demo",
+    "setup": "node scripts/setup.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "submit": "node scripts/submit.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "bcryptjs": "3.0.3",
+    "chart.js": "4.6.3",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "helmet": "8.3.1",
+    "jsonwebtoken": "9.0.3",
+    "lucide": "0.577.0",
+    "mongodb-memory-server-core": "12.0.0",
+    "mongoose": "9.13.5"
+  },
+  "devDependencies": {
+    "fflate": "0.8.4"
+  }
+}

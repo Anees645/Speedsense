@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.cache/
+coverage/
+SpendSense-v2.zip
+*.log
+.DS_Store
